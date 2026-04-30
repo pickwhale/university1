@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.AdmissionResultsDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.AdmissionResultsEntity" id="admissionResultsMap">
+        <result property="registrationNumber" column="registrationNumber"/>
+        <result property="universityName" column="universityName"/>
+        <result property="admissionResults" column="admissionResults"/>
+        <result property="feedback" column="feedback"/>
+        <result property="feedbackTime" column="feedbackTime"/>
+        <result property="studentID" column="studentID"/>
+        <result property="studentName" column="studentName"/>
+        <result property="contactNumber" column="contactNumber"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.AdmissionResultsVO" >
+		SELECT * FROM admissionResults  admissionResults
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.AdmissionResultsVO" >
+		SELECT  admissionResults.* FROM admissionResults  admissionResults
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.AdmissionResultsView" >
+
+		SELECT  admissionResults.* FROM admissionResults  admissionResults
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.AdmissionResultsView" >
+		SELECT * FROM admissionResults  admissionResults <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

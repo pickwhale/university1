@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.ResultsInformationDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.ResultsInformationEntity" id="resultsInformationMap">
+        <result property="reportNumber" column="reportNumber"/>
+        <result property="reportContent" column="reportContent"/>
+        <result property="grade" column="grade"/>
+        <result property="gradepingding" column="gradepingding"/>
+        <result property="entryTime" column="entryTime"/>
+        <result property="studentID" column="studentID"/>
+        <result property="studentName" column="studentName"/>
+        <result property="contactNumber" column="contactNumber"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.ResultsInformationVO" >
+		SELECT * FROM resultsInformation  resultsInformation
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.ResultsInformationVO" >
+		SELECT  resultsInformation.* FROM resultsInformation  resultsInformation
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.ResultsInformationView" >
+
+		SELECT  resultsInformation.* FROM resultsInformation  resultsInformation
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.ResultsInformationView" >
+		SELECT * FROM resultsInformation  resultsInformation <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

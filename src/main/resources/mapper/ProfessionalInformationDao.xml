@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.ProfessionalInformationDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.ProfessionalInformationEntity" id="professionalInformationMap">
+        <result property="majorCode" column="majorCode"/>
+        <result property="majorName" column="majorName"/>
+        <result property="cover" column="cover"/>
+        <result property="durationOfStudy" column="durationOfStudy"/>
+        <result property="cutOffScore" column="cutOffScore"/>
+        <result property="enrollmentQuota" column="enrollmentQuota"/>
+        <result property="curriculum" column="curriculum"/>
+        <result property="universityName" column="universityName"/>
+        <result property="province" column="province"/>
+        <result property="clicktime" column="clicktime"/>
+        <result property="clicknum" column="clicknum"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.ProfessionalInformationVO" >
+		SELECT * FROM professionalInformation  professionalInformation
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.ProfessionalInformationVO" >
+		SELECT  professionalInformation.* FROM professionalInformation  professionalInformation
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.ProfessionalInformationView" >
+
+		SELECT  professionalInformation.* FROM professionalInformation  professionalInformation
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.ProfessionalInformationView" >
+		SELECT * FROM professionalInformation  professionalInformation <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>

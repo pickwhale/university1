@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.dao.CollegeApplicationDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.entity.CollegeApplicationEntity" id="collegeApplicationMap">
+        <result property="registrationNumber" column="registrationNumber"/>
+        <result property="universityName" column="universityName"/>
+        <result property="institutionType" column="institutionType"/>
+        <result property="majorOffered" column="majorOffered"/>
+        <result property="province" column="province"/>
+        <result property="applicationTime" column="applicationTime"/>
+        <result property="studentID" column="studentID"/>
+        <result property="studentName" column="studentName"/>
+        <result property="contactNumber" column="contactNumber"/>
+        <result property="college" column="college"/>
+        <result property="crossuserid" column="crossuserid"/>
+        <result property="crossrefid" column="crossrefid"/>
+        <result property="sfsh" column="sfsh"/>
+        <result property="shhf" column="shhf"/>
+    </resultMap>
+
+	<select id="selectListVO"
+		resultType="com.entity.vo.CollegeApplicationVO" >
+		SELECT * FROM collegeApplication  collegeApplication
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectVO"
+		resultType="com.entity.vo.CollegeApplicationVO" >
+		SELECT  collegeApplication.* FROM collegeApplication  collegeApplication
+ 		<where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+
+    <select id="selectListView"
+		resultType="com.entity.view.CollegeApplicationView" >
+
+		SELECT  collegeApplication.* FROM collegeApplication  collegeApplication
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.entity.view.CollegeApplicationView" >
+		SELECT * FROM collegeApplication  collegeApplication <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
